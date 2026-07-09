@@ -22,6 +22,7 @@ export struct NoteEditorPage {
   @State allTags: TagModel[] = [];
   @State currentStyle: string = '';
   private currentNoteId: string = '';
+  private insertedImages: string[] = []; // Track inserted image URIs
   private noteStore: NoteStore = new NoteStore();
   private categoryStore: CategoryStore = new CategoryStore();
   private tagStore: TagStore = new TagStore();
@@ -44,7 +45,7 @@ export struct NoteEditorPage {
           this.noteTitle = note.title;
           this.selectedCategoryId = note.categoryId;
           this.selectedTags = [...note.tags];
-          this.editorController.addTextSpan(note.content, {});
+          this.loadNoteContent(note.content);
         }
       });
     }
@@ -226,6 +227,7 @@ export struct NoteEditorPage {
       const uris: string[] = result.photoUris;
       if (uris.length > 0) {
         this.editorController.addImageSpan(uris[0], {});
+        this.insertedImages.push(uris[0]);
       }
     }).catch((_err: Error) => {
       // User cancelled picker
@@ -263,17 +265,43 @@ export struct NoteEditorPage {
     });
   }
 
+  private loadNoteContent(contentStr: string): void {
+    if (contentStr.startsWith('{')) {
+      const raw: Record<string, Object> = JSON.parse(contentStr) as Record<string, Object>;
+      const text: string = (raw['text'] as string) || '';
+      const imgs: string[] = (raw['images'] as string[]) || [];
+      if (text) { this.editorController.addTextSpan(text, {}); }
+      for (let i = 0; i < imgs.length; i++) {
+        this.editorController.addImageSpan(imgs[i], {});
+        this.insertedImages.push(imgs[i]);
+      }
+      return;
+    }
+    // Fallback: plain text for old notes
+    if (contentStr) { this.editorController.addTextSpan(contentStr, {}); }
+  }
+
+  private buildContent(): string {
+    const text = this.editorController.toStyledString({ start: 0, end: -1 }).getString();
+    const data: Record<string, Object> = {
+      'text': text,
+      'images': this.insertedImages
+    };
+    return JSON.stringify(data);
+  }
+
   private saveNote(): void {
     const now = Date.now();
-    const contentStr = this.editorController.toStyledString({ start: 0, end: -1 }).getString();
+    const contentStr = this.buildContent();
 
     if (this.isNewNote) {
       this.currentNoteId = `note_${now}`;
       const note = new NoteModel(this.currentNoteId,
         this.noteTitle || '未命名笔记', contentStr, this.selectedCategoryId, this.selectedTags);
       note.createTime = now; note.updateTime = now;
-      note.summary = contentStr.length > 80 ? contentStr.substring(0, 80) + '...' : contentStr;
-      note.wordCount = contentStr.length;
+      note.summary = this.editorController.toStyledString({ start: 0, end: -1 }).getString();
+      note.summary = note.summary.length > 80 ? note.summary.substring(0, 80) + '...' : note.summary;
+      note.wordCount = note.summary.length;
 
       this.noteStore.insert(note).then(() => {
         this.isNewNote = false;
@@ -291,7 +319,8 @@ export struct NoteEditorPage {
         if (existing) {
           existing.title = this.noteTitle || '未命名笔记';
           existing.content = contentStr;
-          existing.summary = contentStr.length > 80 ? contentStr.substring(0, 80) + '...' : contentStr;
+          const plainText = this.editorController.toStyledString({ start: 0, end: -1 }).getString();
+          existing.summary = plainText.length > 80 ? plainText.substring(0, 80) + '...' : plainText;
           existing.categoryId = this.selectedCategoryId;
           existing.tags = this.selectedTags;
           existing.updateTime = now;

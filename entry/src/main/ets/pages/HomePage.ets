@@ -5,9 +5,6 @@ import { ServiceCard } from '../components/ServiceCard';
 import { NoteModel } from '../model/NoteModel';
 import { NoteStore } from '../database/NoteStore';
 
-/**
- * Home page — greeting, service cards, and quick-action buttons.
- */
 @Component
 export struct HomePage {
   @Prop @Watch('onRefresh') refreshCounter: number = 0;
@@ -18,25 +15,66 @@ export struct HomePage {
   @State dateStr: string = '';
   private noteStore: NoteStore = new NoteStore();
 
-  onRefresh(): void {
-    this.refreshData();
-  }
+  onRefresh(): void { this.refreshData(); }
 
   aboutToAppear(): void {
     this.refreshData();
+    this.dateStr = this.getCurrentDate();
   }
 
   build() {
     Scroll() {
       Column() {
-        this.GreetingSection()
+        // ── Header Card ──
+        Column() {
+          Row() {
+            Column() {
+              Text(this.getGreeting())
+                .fontSize(24).fontWeight(FontWeight.Bold)
+                .fontColor(Color.White)
 
-        Blank(Constants.SPACE_XL)
+              Text(this.dateStr || '2026年7月9日')
+                .fontSize(13).fontColor('#FFFFFFCC')
+                .margin({ top: 4 })
+            }
+            .alignItems(HorizontalAlign.Start)
+            .layoutWeight(1)
 
+            Column() {
+              Text(`${this.totalNoteCount}`)
+                .fontSize(28).fontWeight(FontWeight.Bold).fontColor(Color.White)
+              Text('笔记')
+                .fontSize(11).fontColor('#FFFFFFCC')
+            }
+            .alignItems(HorizontalAlign.Center)
+            .margin({ left: 16 })
+
+            Column() {
+              Text(`${this.todayCount}`)
+                .fontSize(28).fontWeight(FontWeight.Bold).fontColor(Color.White)
+              Text('今日')
+                .fontSize(11).fontColor('#FFFFFFCC')
+            }
+            .alignItems(HorizontalAlign.Center)
+            .margin({ left: 16 })
+          }
+          .width('100%')
+        }
+        .width('100%')
+        .padding({ left: 20, right: 20, top: 24, bottom: 24 })
+        .borderRadius(20)
+        .linearGradient({
+          angle: 135,
+          colors: [['#1E88E5', 0], ['#42A5F5', 0.5], ['#1565C0', 1]]
+        })
+        .margin({ left: 16, right: 16, top: 12 })
+        .shadow({ radius: 12, color: '#301E88E5', offsetY: 4 })
+
+        // ── Search Bar ──
         Row() {
           SearchBar({
             placeholder: '搜索笔记...',
-            showVoiceButton: true,
+            showVoiceButton: false,
             showBackButton: false,
             onSubmit: (text: string) => {
               NavigationService.pushSearch(text);
@@ -44,125 +82,130 @@ export struct HomePage {
           })
         }
         .width('100%')
-        .padding({ left: Constants.SPACE_LG, right: Constants.SPACE_LG })
-        .onClick(() => {
-          NavigationService.pushSearch();
-        })
+        .padding({ left: 16, right: 16 })
+        .margin({ top: 20 })
+        .onClick(() => { NavigationService.pushSearch(); })
 
-        Blank(Constants.SPACE_XXL)
+        // ── Quick Actions ──
+        Row() {
+          this.ActionButton('＋', '新建', '#1E88E5', '#E3F2FD', () => {
+            NavigationService.pushEditor();
+          })
+          this.ActionButton('📋', '全部笔记', '#43A047', '#E8F5E9', () => {
+            NavigationService.pushNoteList();
+          })
+          this.ActionButton('🔍', '搜索', '#FF6F00', '#FFF3E0', () => {
+            NavigationService.pushSearch();
+          })
+        }
+        .width('100%')
+        .padding({ left: 16, right: 16 })
+        .justifyContent(FlexAlign.SpaceBetween)
+        .margin({ top: 20 })
 
-        Text('快捷入口')
-          .fontSize(Constants.FONT_XL)
-          .fontWeight(FontWeight.Bold)
-          .fontColor(Constants.COLOR_TEXT_PRIMARY)
-          .width('100%')
-          .padding({ left: Constants.SPACE_LG })
-          .margin({ bottom: Constants.SPACE_MD })
+        // ── Section: 最近 ──
+        Row() {
+          Text('📌').fontSize(16).margin({ right: 6 })
+          Text('最近编辑').fontSize(16).fontWeight(FontWeight.Bold)
+            .fontColor(Constants.COLOR_TEXT_PRIMARY)
+        }
+        .width('100%').padding({ left: 20, right: 20 })
+        .margin({ top: 24, bottom: 10 })
 
-        ServiceCard({
-          title: '最近编辑',
-          icon: '📌',
-          subtitle: this.recentTitle || `共 ${this.totalNoteCount} 条笔记`,
-          detail: this.recentNoteId ? '继续编辑 →' : '',
-          onCardClick: () => {
+        Column() {
+          Row() {
+            Column() {
+              Text(this.recentTitle || '还没有笔记')
+                .fontSize(15).fontWeight(FontWeight.Medium)
+                .fontColor(this.recentTitle ? Constants.COLOR_TEXT_PRIMARY : Constants.COLOR_TEXT_HINT)
+                .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+
+              Text(this.recentTitle ? '点击继续编辑 →' : '点击新建第一条笔记')
+                .fontSize(12).fontColor(Constants.COLOR_TEXT_SECONDARY)
+                .margin({ top: 4 })
+            }
+            .alignItems(HorizontalAlign.Start)
+            .layoutWeight(1)
+
+            Text('›')
+              .fontSize(22).fontColor(Constants.COLOR_TEXT_HINT)
+          }
+          .width('100%').padding(16)
+          .onClick(() => {
             if (this.recentNoteId) {
               NavigationService.pushEditor(this.recentNoteId);
             } else {
               NavigationService.pushEditor();
             }
-          }
-        })
-
-        Blank(Constants.SPACE_LG)
-
-        ServiceCard({
-          title: '每日学习回顾',
-          icon: '🌟',
-          subtitle: `今日已记 ${this.todayCount} 条`,
-          detail: '查看回顾',
-          cardColor: '#E3F2FD',
-          onCardClick: () => {
-            NavigationService.pushNoteList();
-          }
-        })
-
-        Blank(Constants.SPACE_XXL)
-
-        Text('快速操作')
-          .fontSize(Constants.FONT_XL)
-          .fontWeight(FontWeight.Bold)
-          .fontColor(Constants.COLOR_TEXT_PRIMARY)
-          .width('100%')
-          .padding({ left: Constants.SPACE_LG })
-          .margin({ bottom: Constants.SPACE_MD })
-
-        Row() {
-          this.QuickActionButton('＋', '新建笔记', Constants.COLOR_PRIMARY, '#E3F2FD', () => {
-            NavigationService.pushEditor();
-          })
-          this.QuickActionButton('🔍', '搜索', '#FF6F00', '#FFF3E0', () => {
-            NavigationService.pushSearch();
-          })
-          this.QuickActionButton('📋', '全部笔记', '#43A047', '#E8F5E9', () => {
-            NavigationService.pushNoteList();
           })
         }
         .width('100%')
-        .padding({ left: Constants.SPACE_LG, right: Constants.SPACE_LG })
-        .justifyContent(FlexAlign.SpaceBetween)
+        .backgroundColor(Color.White).borderRadius(14)
+        .margin({ left: 16, right: 16 })
+        .shadow({ radius: 4, color: '#0D000000', offsetY: 1 })
 
-        Blank(Constants.SPACE_XXL)
-      }
-      .padding({ top: Constants.SPACE_LG })
-      .width('100%')
-    }
-    .scrollable(ScrollDirection.Vertical)
-    .scrollBar(BarState.Off)
-    .width('100%')
-    .height('100%')
-    .backgroundColor(Constants.COLOR_BACKGROUND)
-    .onAppear(() => {
-      this.refreshData();
-    })
-  }
+        // ── Section: 每日回顾 ──
+        Row() {
+          Text('🌟').fontSize(16).margin({ right: 6 })
+          Text('每日学习回顾').fontSize(16).fontWeight(FontWeight.Bold)
+            .fontColor(Constants.COLOR_TEXT_PRIMARY)
+        }
+        .width('100%').padding({ left: 20, right: 20 })
+        .margin({ top: 24, bottom: 10 })
 
-  @Builder
-  GreetingSection() {
-    Column() {
-      Row() {
-        Text('👋 你好，同学!')
-          .fontSize(Constants.FONT_TITLE)
-          .fontWeight(FontWeight.Bold)
-          .fontColor(Constants.COLOR_TEXT_PRIMARY)
-      }
-      .width('100%')
-      .padding({ left: Constants.SPACE_LG })
+        Column() {
+          Row() {
+            Text(this.todayCount > 0 ? '📝' : '💤')
+              .fontSize(32)
 
-      Blank(Constants.SPACE_XS)
+            Column() {
+              Text(this.todayCount > 0
+                ? `今天已记录 ${this.todayCount} 条笔记`
+                : '今天还没有记笔记')
+                .fontSize(15).fontWeight(FontWeight.Medium)
+                .fontColor(Constants.COLOR_TEXT_PRIMARY)
 
-      Text(this.dateStr || '2026年7月7日 星期二')
-        .fontSize(Constants.FONT_MD)
-        .fontColor(Constants.COLOR_TEXT_SECONDARY)
+              Text(this.todayCount > 0
+                ? '继续保持，积少成多！'
+                : '写点什么开始积累知识吧')
+                .fontSize(12).fontColor(Constants.COLOR_TEXT_SECONDARY)
+                .margin({ top: 4 })
+            }
+            .alignItems(HorizontalAlign.Start)
+            .layoutWeight(1)
+            .margin({ left: 12 })
+          }
+          .width('100%').padding(16)
+        }
         .width('100%')
-        .padding({ left: Constants.SPACE_LG })
+        .backgroundColor('#E3F2FD').borderRadius(14)
+        .margin({ left: 16, right: 16 })
+        .shadow({ radius: 4, color: '#0D000000', offsetY: 1 })
+
+        Blank(24)
+      }
+      .width('100%')
     }
+    .scrollable(ScrollDirection.Vertical).scrollBar(BarState.Off)
+    .width('100%').height('100%')
+    .backgroundColor(Constants.COLOR_BACKGROUND)
+    .onAppear(() => { this.refreshData(); })
   }
 
   @Builder
-  QuickActionButton(icon: string, label: string, iconColor: string, bgColor: string, onClick: () => void) {
+  ActionButton(icon: string, label: string, iconColor: string, bgColor: string, onClick: () => void) {
     Column() {
       Text(icon)
-        .fontSize(24)
-        .width(52)
-        .height(52)
+        .fontSize(28)
+        .width(56).height(56)
         .textAlign(TextAlign.Center)
         .backgroundColor(bgColor)
-        .borderRadius(Constants.RADIUS_LG)
-        .margin({ bottom: Constants.SPACE_SM })
+        .borderRadius(16)
+        .margin({ bottom: 8 })
 
       Text(label)
-        .fontSize(Constants.FONT_SM)
-        .fontColor(Constants.COLOR_TEXT_PRIMARY)
+        .fontSize(12).fontColor(Constants.COLOR_TEXT_PRIMARY)
+        .fontWeight(FontWeight.Medium)
     }
     .alignItems(HorizontalAlign.Center)
     .onClick(onClick)
@@ -172,7 +215,6 @@ export struct HomePage {
     this.noteStore.getTotalCount().then((count: number) => {
       this.totalNoteCount = count;
     });
-
     this.noteStore.getTodayCount().then((count: number) => {
       this.todayCount = count;
     });
@@ -182,5 +224,19 @@ export struct HomePage {
         this.recentNoteId = notes[0].id;
       }
     });
+  }
+
+  private getGreeting(): string {
+    const h = new Date().getHours();
+    if (h < 6) return '🌙 夜深了';
+    if (h < 12) return '☀️ 早上好';
+    if (h < 18) return '🌤️ 下午好';
+    return '🌙 晚上好';
+  }
+
+  private getCurrentDate(): string {
+    const d = new Date();
+    const days = ['日', '一', '二', '三', '四', '五', '六'];
+    return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 星期${days[d.getDay()]}`;
   }
 }

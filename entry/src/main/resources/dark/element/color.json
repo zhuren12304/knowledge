@@ -1,0 +1,60 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#000000"
+    },
+    {
+      "name": "color_primary",
+      "value": "#42A5F5"
+    },
+    {
+      "name": "color_primary_light",
+      "value": "#1A237E"
+    },
+    {
+      "name": "color_accent",
+      "value": "#FFB74D"
+    },
+    {
+      "name": "color_background",
+      "value": "#121212"
+    },
+    {
+      "name": "color_surface",
+      "value": "#1E1E1E"
+    },
+    {
+      "name": "color_card",
+      "value": "#2C2C2C"
+    },
+    {
+      "name": "color_text_primary",
+      "value": "#E0E0E0"
+    },
+    {
+      "name": "color_text_secondary",
+      "value": "#9E9E9E"
+    },
+    {
+      "name": "color_text_hint",
+      "value": "#616161"
+    },
+    {
+      "name": "color_divider",
+      "value": "#383838"
+    },
+    {
+      "name": "tab_bar_background",
+      "value": "#1A1A1A"
+    },
+    {
+      "name": "color_card_shadow",
+      "value": "#1A000000"
+    },
+    {
+      "name": "color_fab_shadow",
+      "value": "#55000000"
+    }
+  ]
+}

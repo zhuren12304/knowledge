@@ -1,0 +1,509 @@
+> hvigor [32mFinished :entry:default@PreBuild... after 11 ms [39m
+> hvigor [32mFinished :entry:default@CreateModuleInfo... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GenerateMetadata...  [39m
+> hvigor [32mFinished :entry:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@MergeProfile...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@CreateBuildProfile...  [39m
+> hvigor [32mFinished :entry:default@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GeneratePkgContextInfo...  [39m
+> hvigor [32mFinished :entry:default@GeneratePkgSdkInfo... after 2 ms [39m
+> hvigor [32mFinished :entry:default@ProcessIntegratedHsp... after 1 ms [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@MakePackInfo...  [39m
+> hvigor [32mFinished :entry:default@SyscapTransform... after 2 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessProfile...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessRouterMap...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessShareConfig...  [39m
+> hvigor [32mFinished :entry:default@ProcessStartupConfig... after 2 ms [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessResource...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@GenerateLoaderJson...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessLibs...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@CompileResource...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@DoNativeStrip...  [39m
+> hvigor [32mFinished :entry:default@BuildJS... after 2 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@CacheNativeLibs...  [39m
+> hvigor [91mERROR: Failed :entry:default@CompileArkTS... [39m
+> hvigor [33mWARN: 
+[33m1 WARN: [33m[33mArkTS:WARN: For details about ArkTS syntax errors, see FAQs[39m[39m
+[33m2 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:36:43
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m3 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:58:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m4 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:59:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m5 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:60:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m6 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:61:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m7 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:63:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m8 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:64:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m9 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:65:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m10 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:66:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m11 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:100:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m12 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:127:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m13 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:179:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m14 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:189:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m15 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:191:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m16 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:192:25
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m17 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/DatabaseHelper.ets:194:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m18 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:32:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m19 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:53:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m20 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:63:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m21 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:74:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m22 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:76:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m23 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:79:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m24 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:91:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m25 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:93:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m26 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:108:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m27 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:110:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m28 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:129:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m29 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:131:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m30 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:146:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m31 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:148:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m32 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:158:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m33 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:160:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m34 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:161:25
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m35 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:163:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m36 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:171:22
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m37 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:179:25
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m38 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:179:45
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m39 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:180:28
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m40 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:180:48
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m41 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:181:30
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m42 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:181:50
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m43 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:182:30
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m44 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:182:50
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m45 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:183:33
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m46 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:183:53
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m47 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:184:31
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m48 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:184:49
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m49 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:185:33
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m50 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:185:51
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m51 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:186:33
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m52 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:186:51
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m53 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:187:32
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m54 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:187:50
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m55 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:189:31
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m56 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/NoteStore.ets:189:51
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m57 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/HomePage.ets:37:22
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m58 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/HomePage.ets:44:18
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m59 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/HomePage.ets:65:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m60 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/HomePage.ets:78:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m61 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/HomePage.ets:94:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m62 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/HomePage.ets:97:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m63 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/HomePage.ets:100:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m64 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/components/NoteCard.ets:94:18
+ 'showActionMenu' has been deprecated.
+[39m[39m
+[33m65 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/components/NoteCard.ets:122:18
+ 'showDialog' has been deprecated.
+[39m[39m
+[33m66 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:24:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m67 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:38:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m68 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:45:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m69 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:53:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m70 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:55:22
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m71 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:58:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m72 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:67:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m73 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:69:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m74 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:72:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m75 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:78:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m76 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:78:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m77 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:79:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m78 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:79:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m79 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:80:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m80 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:80:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m81 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:81:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m82 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:81:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m83 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:82:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m84 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/CategoryStore.ets:82:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m85 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteListPage.ets:38:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m86 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteListPage.ets:68:28
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m87 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteListPage.ets:135:16
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m88 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteListPage.ets:199:20
+ 'showToast' has been deprecated.
+[39m[39m
+[33m89 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteListPage.ets:202:20
+ 'showToast' has been deprecated.
+[39m[39m
+[33m90 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteListPage.ets:211:20
+ 'showToast' has been deprecated.
+[39m[39m
+[33m91 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteListPage.ets:214:20
+ 'showToast' has been deprecated.
+[39m[39m
+[33m92 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:22:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m93 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:35:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m94 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:44:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m95 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:49:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m96 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:57:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m97 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:59:22
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m98 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:62:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m99 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:71:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m100 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:73:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m101 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:76:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m102 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:88:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m103 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:90:22
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m104 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:91:29
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m105 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:91:49
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m106 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:93:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m107 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:110:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m108 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:112:22
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m109 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:115:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m110 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:128:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m111 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:140:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m112 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:145:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m113 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:145:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m114 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:146:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m115 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:146:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m116 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:147:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m117 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:147:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m118 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:148:17
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m119 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/database/TagStore.ets:148:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m120 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:203:18
+ 'showDialog' has been deprecated.
+[39m[39m
+[33m121 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:220:20
+ 'showToast' has been deprecated.
+[39m[39m
+[33m122 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:223:20
+ 'showToast' has been deprecated.
+[39m[39m
+[33m123 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:232:18
+ 'showActionMenu' has been deprecated.
+[39m[39m
+[33m124 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:250:18
+ 'showDialog' has been deprecated.
+[39m[39m
+[33m125 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:262:24
+ 'showToast' has been deprecated.
+[39m[39m
+[33m126 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:272:18
+ 'showDialog' has been deprecated.
+[39m[39m
+[33m127 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:282:24
+ 'showToast' has been deprecated.
+[39m[39m
+[33m128 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:285:24
+ 'showToast' has been deprecated.
+[39m[39m
+[33m129 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:299:20
+ 'showToast' has been deprecated.
+[39m[39m
+[33m130 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:302:20
+ 'showToast' has been deprecated.
+[39m[39m
+[33m131 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:307:18
+ 'showActionMenu' has been deprecated.
+[39m[39m
+[33m132 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:325:18
+ 'showDialog' has been deprecated.
+[39m[39m
+[33m133 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:336:24
+ 'showToast' has been deprecated.
+[39m[39m
+[33m134 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:346:18
+ 'showDialog' has been deprecated.
+[39m[39m
+[33m135 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:356:24
+ 'showToast' has been deprecated.
+[39m[39m
+[33m136 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:359:24
+ 'showToast' has been deprecated.
+[39m[39m
+[33m137 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:30:27
+ 'getParams' has been deprecated.
+[39m[39m
+[33m138 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:54:20
+ 'back' has been deprecated.
+[39m[39m
+[33m139 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:199:18
+ 'showActionMenu' has been deprecated.
+[39m[39m
+[33m140 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:214:20
+ 'showActionMenu' has been deprecated.
+[39m[39m
+[33m141 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:221:18
+ 'back' has been deprecated.
+[39m[39m
+[33m142 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:227:20
+ 'showActionMenu' has been deprecated.
+[39m[39m
+[33m143 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:243:18
+ 'showDialog' has been deprecated.
+[39m[39m
+[33m144 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:253:24
+ 'showToast' has been deprecated.
+[39m[39m
+[33m145 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:254:18
+ 'back' has been deprecated.
+[39m[39m
+[33m146 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:280:22
+ 'showToast' has been deprecated.
+[39m[39m
+[33m147 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:281:16
+ 'back' has been deprecated.
+[39m[39m
+[33m148 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:283:22
+ 'showToast' has been deprecated.
+[39m[39m
+[33m149 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:298:26
+ 'showToast' has been deprecated.
+[39m[39m
+[33m150 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:299:20
+ 'back' has been deprecated.
+[39m[39m
+[33m151 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:301:26
+ 'showToast' has been deprecated.
+[39m[39m
+[33m152 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/SearchPage.ets:22:27
+ 'getParams' has been deprecated.
+[39m[39m
+[33m153 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/SearchPage.ets:40:20
+ 'back' has been deprecated.
+[39m[39m
+[33m154 WARN: [33m[33mArkTS:WARN File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/SearchPage.ets:92:28
+ 'pushUrl' has been deprecated.
+[39m[39m[39m
+> hvigor [91mERROR: ArkTS Compiler Error
+[31m1 ERROR: [31m10605038 ArkTS Compiler Error
+Error Message: Object literal must correspond to some explicitly declared class or interface (arkts-no-untyped-obj-literals) At File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:193:14
+[39m
+[39m
+[31m2 ERROR: [31m10505001 ArkTS Compiler Error
+Error Message: Argument of type '{ title: string; message: string; autoCancel: boolean; alignment: DialogAlignment; primaryButton: { value: string; action: () => void; }; secondaryButton: { value: string; action: (_value: string) => void; }; }' is not assignable to parameter of type 'ShowDialogOptions'.
+  Object literal may only specify known properties, and 'autoCancel' does not exist in type 'ShowDialogOptions'. At File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/CategoryPage.ets:206:7
+[39m
+[39m
+[31m3 ERROR: [31m10505001 ArkTS Compiler Error
+Error Message: Type '{ text: string; color: string; }[]' is not assignable to type '[Button, Button?, Button?, Button?, Button?, Button?]'.
+  Target requires 1 element(s) but source may have fewer. At File: D:/huawei/self_knowledge_control/entry/src/main/ets/pages/NoteEditorPage.ets:201:7
+[39m
+[39m
+[31mCOMPILE RESULT:FAIL {ERROR:4 WARN:154}[39m
+
+[31m* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+[39m
+> hvigor [91mERROR: BUILD FAILED in 6 s 454 ms [39m

@@ -1,0 +1,16 @@
+{
+  "objectTypeName": "note_tag_rel",
+  "fields": [
+    {"name": "id", "type": "Integer", "isPrimaryKey": true, "notNull": true},
+    {"name": "note_id", "type": "String", "notNull": true},
+    {"name": "tag_id", "type": "String", "notNull": true}
+  ],
+  "indexes": [
+    {"indexName": "idx_rel_note", "fields": ["note_id"]},
+    {"indexName": "idx_rel_tag", "fields": ["tag_id"]},
+    {"indexName": "idx_rel_unique", "fields": ["note_id", "tag_id"]}
+  ],
+  "permissions": [
+    {"role": "AUTHENTICATED", "rights": ["CREATE", "READ", "UPDATE", "DELETE"]}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "objectTypeName": "categories",
+  "fields": [
+    {"name": "id", "type": "String", "isPrimaryKey": true, "notNull": true},
+    {"name": "name", "type": "String", "notNull": true},
+    {"name": "color", "type": "String"},
+    {"name": "icon", "type": "String"},
+    {"name": "note_count", "type": "Integer"},
+    {"name": "create_time", "type": "Integer"}
+  ],
+  "indexes": [
+    {"indexName": "idx_cat_name", "fields": ["name"]}
+  ],
+  "permissions": [
+    {"role": "AUTHENTICATED", "rights": ["CREATE", "READ", "UPDATE", "DELETE"]}
+  ]
+}

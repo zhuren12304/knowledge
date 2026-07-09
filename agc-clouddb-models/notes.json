@@ -1,0 +1,22 @@
+{
+  "objectTypeName": "notes",
+  "fields": [
+    {"name": "id", "type": "String", "isPrimaryKey": true, "notNull": true},
+    {"name": "title", "type": "String", "notNull": true},
+    {"name": "content", "type": "String"},
+    {"name": "summary", "type": "String"},
+    {"name": "category_id", "type": "String"},
+    {"name": "is_pinned", "type": "Integer"},
+    {"name": "tags", "type": "String"},
+    {"name": "create_time", "type": "Integer"},
+    {"name": "update_time", "type": "Integer"},
+    {"name": "word_count", "type": "Integer"}
+  ],
+  "indexes": [
+    {"indexName": "idx_note_category", "fields": ["category_id"]},
+    {"indexName": "idx_note_update_time", "fields": ["update_time"]}
+  ],
+  "permissions": [
+    {"role": "AUTHENTICATED", "rights": ["CREATE", "READ", "UPDATE", "DELETE"]}
+  ]
+}

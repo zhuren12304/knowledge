@@ -1,0 +1,15 @@
+{
+  "objectTypeName": "tags",
+  "fields": [
+    {"name": "id", "type": "String", "isPrimaryKey": true, "notNull": true},
+    {"name": "name", "type": "String", "notNull": true},
+    {"name": "color", "type": "String"},
+    {"name": "note_count", "type": "Integer"}
+  ],
+  "indexes": [
+    {"indexName": "idx_tag_name", "fields": ["name"]}
+  ],
+  "permissions": [
+    {"role": "AUTHENTICATED", "rights": ["CREATE", "READ", "UPDATE", "DELETE"]}
+  ]
+}

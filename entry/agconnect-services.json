@@ -1,0 +1,100 @@
+{
+  "agcgw": {
+    "backurl": "connect-drcn.hispace.hicloud.com",
+    "url": "connect-drcn.dbankcloud.cn",
+    "websocketbackurl": "connect-ws-drcn.hispace.dbankcloud.com",
+    "websocketurl": "connect-ws-drcn.hispace.dbankcloud.cn"
+  },
+  "agcgw_all": {
+    "CN": "connect-drcn.dbankcloud.cn",
+    "CN_back": "connect-drcn.hispace.hicloud.com",
+    "DE": "connect-dre.dbankcloud.cn",
+    "DE_back": "connect-dre.hispace.hicloud.com",
+    "RU": "connect-drru.hispace.dbankcloud.ru",
+    "RU_back": "connect-drru.hispace.dbankcloud.cn",
+    "SG": "connect-dra.dbankcloud.cn",
+    "SG_back": "connect-dra.hispace.hicloud.com"
+  },
+  "client": {
+    "cp_id": "YOUR_CP_ID",
+    "product_id": "YOUR_PRODUCT_ID",
+    "client_id": "YOUR_CLIENT_ID",
+    "client_secret": "YOUR_CLIENT_SECRET",
+    "project_id": "YOUR_PROJECT_ID",
+    "app_id": "YOUR_APP_ID",
+    "api_key": "YOUR_API_KEY",
+    "package_name": "com.example.self_knowledge_control"
+  },
+  "oauth_client": {
+    "client_id": "YOUR_CLIENT_ID",
+    "client_type": 30
+  },
+  "app_info": {
+    "app_id": "YOUR_APP_ID",
+    "package_name": "com.example.self_knowledge_control"
+  },
+  "code": {
+    "code1": "YOUR_CODE_1",
+    "code2": "YOUR_CODE_2",
+    "code3": "YOUR_CODE_3",
+    "code4": "YOUR_CODE_4"
+  },
+  "service": {
+    "analytics": {
+      "collector_url": "datacollector-drcn.dt.hicloud.com,datacollector-drcn.dt.dbankcloud.cn",
+      "collector_url_ru": "datacollector-drru.dt.dbankcloud.ru,datacollector-drru.dt.hicloud.com",
+      "collector_url_sg": "datacollector-dra.dt.hicloud.com,datacollector-dra.dt.dbankcloud.cn",
+      "collector_url_de": "datacollector-dre.dt.hicloud.com,datacollector-dre.dt.dbankcloud.cn",
+      "collector_url_cn": "datacollector-drcn.dt.hicloud.com,datacollector-drcn.dt.dbankcloud.cn",
+      "resource_id": "YOUR_RESOURCE_ID",
+      "channel_id": ""
+    },
+    "cloudstorage": {
+      "storage_url": "https://storage.drcn.cloud.huawei.com",
+      "storage_url_ru": "https://storage.drru.cloud.huawei.ru",
+      "storage_url_sg": "https://storage.dra.cloud.huawei.com",
+      "storage_url_de": "https://storage.dre.cloud.huawei.com",
+      "storage_url_cn": "https://storage.drcn.cloud.huawei.com"
+    },
+    "clouddb": {
+      "zone_name": "KnowledgeBase",
+      "object_types": [
+        {
+          "object_type_name": "notes",
+          "fields": [
+            {"name": "id", "type": "String", "is_primary_key": true},
+            {"name": "title", "type": "String"},
+            {"name": "content", "type": "String"},
+            {"name": "summary", "type": "String"},
+            {"name": "category_id", "type": "String"},
+            {"name": "is_pinned", "type": "Integer"},
+            {"name": "create_time", "type": "Integer"},
+            {"name": "update_time", "type": "Integer"},
+            {"name": "word_count", "type": "Integer"},
+            {"name": "tags", "type": "String"}
+          ]
+        },
+        {
+          "object_type_name": "categories",
+          "fields": [
+            {"name": "id", "type": "String", "is_primary_key": true},
+            {"name": "name", "type": "String"},
+            {"name": "color", "type": "String"},
+            {"name": "icon", "type": "String"},
+            {"name": "note_count", "type": "Integer"},
+            {"name": "create_time", "type": "Integer"}
+          ]
+        },
+        {
+          "object_type_name": "tags",
+          "fields": [
+            {"name": "id", "type": "String", "is_primary_key": true},
+            {"name": "name", "type": "String"},
+            {"name": "color", "type": "String"},
+            {"name": "note_count", "type": "Integer"}
+          ]
+        }
+      ]
+    }
+  }
+}

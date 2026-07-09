@@ -1,0 +1,120 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "个人知识管理系统"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "个人知识管理"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "知识库"
+    },
+    {
+      "name": "app_name",
+      "value": "知识库"
+    },
+    {
+      "name": "tab_home",
+      "value": "首页"
+    },
+    {
+      "name": "tab_notes",
+      "value": "笔记"
+    },
+    {
+      "name": "tab_categories",
+      "value": "分类"
+    },
+    {
+      "name": "tab_profile",
+      "value": "我的"
+    },
+    {
+      "name": "page_title_home",
+      "value": "知识库"
+    },
+    {
+      "name": "page_title_notes",
+      "value": "全部笔记"
+    },
+    {
+      "name": "page_title_categories",
+      "value": "分类管理"
+    },
+    {
+      "name": "page_title_search",
+      "value": "搜索"
+    },
+    {
+      "name": "page_title_editor",
+      "value": "编辑笔记"
+    },
+    {
+      "name": "search_hint",
+      "value": "搜索笔记..."
+    },
+    {
+      "name": "new_note",
+      "value": "新建笔记"
+    },
+    {
+      "name": "voice_input",
+      "value": "语音录入"
+    },
+    {
+      "name": "all_notes",
+      "value": "全部笔记"
+    },
+    {
+      "name": "recent_notes",
+      "value": "最近编辑"
+    },
+    {
+      "name": "daily_review",
+      "value": "每日学习回顾"
+    },
+    {
+      "name": "filter_all",
+      "value": "全部"
+    },
+    {
+      "name": "save",
+      "value": "保存"
+    },
+    {
+      "name": "add_category",
+      "value": "新增"
+    },
+    {
+      "name": "add_tag",
+      "value": "新增"
+    },
+    {
+      "name": "category_management",
+      "value": "分类管理"
+    },
+    {
+      "name": "tag_management",
+      "value": "标签管理"
+    },
+    {
+      "name": "no_notes",
+      "value": "暂无笔记"
+    },
+    {
+      "name": "no_search_results",
+      "value": "未找到相关笔记"
+    },
+    {
+      "name": "cloud_permission_reason",
+      "value": "用于将笔记数据同步到云端，实现多设备协同"
+    },
+    {
+      "name": "distributed_permission_reason",
+      "value": "用于在不同设备间同步知识库数据"
+    }
+  ]
+}

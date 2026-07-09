@@ -9,6 +9,7 @@ import { Constants } from '../common/Constants';
 @Component
 export struct NoteCard {
   @Prop note: NoteModel = new NoteModel('', '', '');
+  @Prop highlight: string = '';
   onCardClick?: () => void;
   onDelete?: () => void;
   onTogglePin?: () => void;
@@ -16,31 +17,24 @@ export struct NoteCard {
   build() {
     Column() {
       Row() {
-        // Pin indicator
         if (this.note.isPinned) {
-          Text('📌')
-            .fontSize(14)
-            .margin({ right: Constants.SPACE_SM })
+          Text('📌').fontSize(14).margin({ right: Constants.SPACE_SM })
         }
-
-        Text(this.note.title || '未命名笔记')
-          .fontSize(Constants.FONT_LG)
-          .fontWeight(FontWeight.Medium)
-          .fontColor(Constants.COLOR_TEXT_PRIMARY)
-          .maxLines(1)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .layoutWeight(1)
+        Text() {
+          this.HighlightSpans(this.note.title || '未命名笔记')
+        }
+        .fontSize(Constants.FONT_LG).fontWeight(FontWeight.Medium)
+        .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
       }
       .width('100%')
 
       Blank(Constants.SPACE_SM)
 
-      Text(this.note.summary || '暂无内容')
-        .fontSize(Constants.FONT_MD)
-        .fontColor(Constants.COLOR_TEXT_SECONDARY)
-        .maxLines(2)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .width('100%')
+      Text() {
+        this.HighlightSpans(this.note.summary || '暂无内容')
+      }
+      .fontSize(Constants.FONT_MD).fontColor(Constants.COLOR_TEXT_SECONDARY)
+      .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
 
       Blank(Constants.SPACE_MD)
 
@@ -87,6 +81,44 @@ export struct NoteCard {
           this.showContextMenu();
         })
     )
+  }
+
+  @Builder
+  HighlightSpans(text: string) {
+    if (!this.highlight || !text) {
+      Span(text)
+    } else {
+      ForEach(this.splitByHighlight(text), (part: HighlightPart) => {
+        Span(part.text)
+          .fontColor(part.isMatch ? '#FF6F00' : undefined)
+          .fontWeight(part.isMatch ? FontWeight.Bold : undefined)
+          .textBackgroundStyle(part.isMatch ? {
+            color: '#FFF3E0',
+            radius: 2
+          } : undefined)
+      }, (_part: HighlightPart, index: number) => `${index}`)
+    }
+  }
+
+  private splitByHighlight(text: string): HighlightPart[] {
+    const result: HighlightPart[] = [];
+    const lowerText = text.toLowerCase();
+    const lowerKw = this.highlight.toLowerCase();
+    let pos = 0;
+
+    while (pos < text.length) {
+      const idx = lowerText.indexOf(lowerKw, pos);
+      if (idx === -1) {
+        result.push({ text: text.substring(pos), isMatch: false });
+        break;
+      }
+      if (idx > pos) {
+        result.push({ text: text.substring(pos, idx), isMatch: false });
+      }
+      result.push({ text: text.substring(idx, idx + lowerKw.length), isMatch: true });
+      pos = idx + lowerKw.length;
+    }
+    return result;
   }
 
   private showContextMenu(): void {
@@ -160,4 +192,9 @@ export struct NoteCard {
     const date = new Date(timestamp);
     return `${date.getMonth() + 1}/${date.getDate()}`;
   }
+}
+
+interface HighlightPart {
+  text: string;
+  isMatch: boolean;
 }

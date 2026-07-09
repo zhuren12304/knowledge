@@ -107,4 +107,20 @@ export class DatabaseConstants {
     CREATE INDEX IF NOT EXISTS idx_rel_tag_id
     ON ${DatabaseConstants.TABLE_NOTE_TAG_REL}(${DatabaseConstants.COL_REL_TAG_ID})
   `;
+
+  // ── FTS5 Full-Text Search Table ──
+  static readonly TABLE_NOTES_FTS: string = 'notes_fts';
+  static readonly COL_FTS_NOTE_ID: string = 'note_id';
+  static readonly COL_FTS_TITLE: string = 'title';
+  static readonly COL_FTS_CONTENT: string = 'content';
+  static readonly COL_FTS_TAGS: string = 'tags';
+
+  static readonly CREATE_TABLE_NOTES_FTS: string = `
+    CREATE VIRTUAL TABLE IF NOT EXISTS ${DatabaseConstants.TABLE_NOTES_FTS} USING fts5(
+      ${DatabaseConstants.COL_FTS_NOTE_ID} UNINDEXED,
+      ${DatabaseConstants.COL_FTS_TITLE},
+      ${DatabaseConstants.COL_FTS_CONTENT},
+      ${DatabaseConstants.COL_FTS_TAGS}
+    )
+  `;
 }

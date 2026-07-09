@@ -1,8 +1,5 @@
 {
   "src": [
-    "pages/MainPage",
-    "pages/NoteEditorPage",
-    "pages/SearchPage",
-    "pages/NoteListWrapperPage"
+    "pages/MainPage"
   ]
 }

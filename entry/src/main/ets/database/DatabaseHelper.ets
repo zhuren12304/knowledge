@@ -64,6 +64,7 @@ export class DatabaseHelper {
     await store.executeSql(DatabaseConstants.CREATE_INDEX_NOTE_UPDATE_TIME);
     await store.executeSql(DatabaseConstants.CREATE_INDEX_REL_NOTE_ID);
     await store.executeSql(DatabaseConstants.CREATE_INDEX_REL_TAG_ID);
+    await store.executeSql(DatabaseConstants.CREATE_TABLE_NOTES_FTS);
   }
 
   /**

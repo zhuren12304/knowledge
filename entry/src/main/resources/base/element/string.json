@@ -113,6 +113,10 @@
       "value": "用于将笔记数据同步到云端，实现多设备协同"
     },
     {
+      "name": "mic_permission_reason",
+      "value": "用于语音转文字快速记录笔记"
+    },
+    {
       "name": "distributed_permission_reason",
       "value": "用于在不同设备间同步知识库数据"
     }

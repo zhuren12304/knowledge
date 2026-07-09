@@ -48,6 +48,14 @@
     ],
     "requestPermissions": [
       {
+        "name": "ohos.permission.MICROPHONE",
+        "reason": "$string:mic_permission_reason",
+        "usedScene": {
+          "abilities": ["EntryAbility"],
+          "when": "inuse"
+        }
+      },
+      {
         "name": "ohos.permission.CLOUDDATA_CONFIG",
         "reason": "$string:cloud_permission_reason",
         "usedScene": {

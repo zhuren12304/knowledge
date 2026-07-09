@@ -1,37 +1,49 @@
-import { router, promptAction } from '@kit.ArkUI';
+import { promptAction } from '@kit.ArkUI';
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { Constants } from '../common/Constants';
+import { NavigationService } from '../common/NavigationService';
+import { SpeechService } from '../common/SpeechService';
 import { RichToolbar } from '../components/RichToolbar';
+import { TagPickerDialog } from '../components/TagPickerDialog';
 import { NoteModel } from '../model/NoteModel';
-import { CategoryModel } from '../model/CategoryModel';
+import { CategoryModel, TagModel } from '../model/CategoryModel';
 import { NoteStore } from '../database/NoteStore';
 import { CategoryStore } from '../database/CategoryStore';
+import { TagStore } from '../database/TagStore';
 
-@Entry
 @Component
-struct NoteEditorPage {
+export struct NoteEditorPage {
+  @Prop noteId: string = '';
   @State noteTitle: string = '';
   @State isNewNote: boolean = true;
   @State selectedCategoryId: string = '';
+  @State selectedTags: string[] = [];
   @State categories: CategoryModel[] = [];
+  @State allTags: TagModel[] = [];
   @State currentStyle: string = '';
   private currentNoteId: string = '';
   private noteStore: NoteStore = new NoteStore();
   private categoryStore: CategoryStore = new CategoryStore();
+  private tagStore: TagStore = new TagStore();
   private editorController: RichEditorController = new RichEditorController();
+  private tagDialogController: CustomDialogController | null = null;
+  private catDialogController: CustomDialogController | null = null;
 
   aboutToAppear(): void {
     this.categoryStore.getAll().then((cats: CategoryModel[]) => {
       this.categories = cats;
     });
-    const params = router.getParams() as Record<string, Object>;
-    if (params && params['noteId']) {
-      const noteId = params['noteId'] as string;
-      this.currentNoteId = noteId;
+    this.tagStore.getAll().then((tags: TagModel[]) => {
+      this.allTags = tags;
+    });
+    if (this.noteId) {
+      this.currentNoteId = this.noteId;
       this.isNewNote = false;
-      this.noteStore.getById(noteId).then((note: NoteModel | null) => {
+      this.noteStore.getById(this.noteId).then((note: NoteModel | null) => {
         if (note) {
           this.noteTitle = note.title;
           this.selectedCategoryId = note.categoryId;
+          this.selectedTags = [...note.tags];
           this.editorController.addTextSpan(note.content, {});
         }
       });
@@ -42,7 +54,7 @@ struct NoteEditorPage {
     Column() {
       Row() {
         Text('←').fontSize(22).fontColor(Constants.COLOR_TEXT_PRIMARY)
-          .padding(Constants.SPACE_MD).onClick(() => router.back())
+          .padding(Constants.SPACE_MD).onClick(() => NavigationService.back())
         Blank()
         Text('保存').fontSize(Constants.FONT_LG).fontColor(Constants.COLOR_PRIMARY)
           .fontWeight(FontWeight.Medium).padding(Constants.SPACE_MD)
@@ -71,6 +83,15 @@ struct NoteEditorPage {
       .width('100%').padding({ left: Constants.SPACE_LG, right: Constants.SPACE_LG, top: Constants.SPACE_SM, bottom: Constants.SPACE_MD })
       .onClick(() => this.showCategoryPicker())
 
+      Row() {
+        Text('🏷️').fontSize(16).margin({ right: Constants.SPACE_SM })
+        Text(this.getTagsText()).fontSize(Constants.FONT_MD)
+          .fontColor(this.selectedTags.length > 0 ? Constants.COLOR_PRIMARY : Constants.COLOR_TEXT_HINT).layoutWeight(1)
+        Text('›').fontSize(18).fontColor(Constants.COLOR_TEXT_HINT)
+      }
+      .width('100%').padding({ left: Constants.SPACE_LG, right: Constants.SPACE_LG, top: Constants.SPACE_SM, bottom: Constants.SPACE_MD })
+      .onClick(() => this.showTagPicker())
+
       Divider().color(Constants.COLOR_DIVIDER).margin({ left: Constants.SPACE_LG, right: Constants.SPACE_LG })
 
       RichEditor({ controller: this.editorController })
@@ -96,11 +117,12 @@ struct NoteEditorPage {
         onBoldClick: () => this.toggleBold(),
         onItalicClick: () => this.toggleItalic(),
         onUnderlineClick: () => this.toggleUnderline(),
-        onBulletListClick: () => { /* TODO */ },
-        onQuoteClick: () => { /* TODO */ },
-        onCodeBlockClick: () => { /* TODO */ },
-        onImageClick: () => { /* TODO */ },
-        onVoiceClick: () => { /* TODO */ }
+        onBulletListClick: () => this.insertBullet(),
+        onQuoteClick: () => this.insertQuote(),
+        onCodeBlockClick: () => this.toggleCodeBlock(),
+        onImageClick: () => this.insertImage(),
+        onVoiceClick: () => this.startVoiceInput(),
+        onReadAloudClick: () => this.readAloud()
       })
     }
     .width('100%').height('100%').backgroundColor(Constants.COLOR_SURFACE)
@@ -151,6 +173,96 @@ struct NoteEditorPage {
     this.currentStyle = parts.join(' ');
   }
 
+  // ── Bullet List ──
+
+  private insertBullet(): void {
+    // Insert "• " at current paragraph start, with indent margin
+    const text = '\n• ';
+    this.editorController.addTextSpan(text, {});
+    const style = this.editorController.getSelection();
+    const startIdx = style.selection[0];
+    const endIdx = startIdx + text.length;
+    this.editorController.updateParagraphStyle({
+      start: startIdx > 0 ? startIdx : 0,
+      end: endIdx > 0 ? endIdx : 2,
+      style: { leadingMargin: 16 }
+    });
+  }
+
+  // ── Quote ──
+
+  private insertQuote(): void {
+    // Insert "▎ " prefix with gray color and indent
+    const text = '\n▎ ';
+    this.editorController.addTextSpan(text, {
+      style: { fontColor: '#9E9E9E' }
+    });
+    this.editorController.setTypingStyle({ fontColor: '#9E9E9E' });
+    this.updateStyleState();
+  }
+
+  // ── Code Block ──
+
+  private toggleCodeBlock(): void {
+    const style = this.editorController.getTypingStyle();
+    const isCode = style.fontFamily === 'monospace';
+    const newFamily: string = isCode ? 'HarmonyOS Sans' : 'monospace';
+    this.editorController.updateSpanStyle({
+      textStyle: { fontFamily: newFamily }
+    });
+    this.editorController.setTypingStyle({ fontFamily: newFamily });
+    this.updateStyleState();
+  }
+
+  // ── Image ──
+
+  private insertImage(): void {
+    // Open photo picker and insert selected image
+    const photoPicker = new photoAccessHelper.PhotoViewPicker();
+    photoPicker.select({
+      MIMEType: photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE,
+      maxSelectNumber: 1
+    }).then((result: photoAccessHelper.PhotoSelectResult) => {
+      const uris: string[] = result.photoUris;
+      if (uris.length > 0) {
+        this.editorController.addImageSpan(uris[0], {});
+      }
+    }).catch((_err: Error) => {
+      // User cancelled picker
+    });
+  }
+
+  // ── Voice Input ──
+
+  private startVoiceInput(): void {
+    promptAction.showToast({ message: '开始说话...', duration: 1000 });
+    SpeechService.startListening(
+      getContext(this),
+      (text: string) => {
+        // Insert recognized text at cursor
+        this.editorController.addTextSpan(text, {});
+        promptAction.showToast({ message: '识别完成', duration: 1000 });
+      },
+      (msg: string) => {
+        promptAction.showToast({ message: msg, duration: 2000 });
+      }
+    );
+  }
+
+  // ── Read Aloud ──
+
+  private readAloud(): void {
+    const text = this.editorController.toStyledString({ start: 0, end: -1 }).getString();
+    if (!text.trim()) {
+      promptAction.showToast({ message: '没有可朗读的内容', duration: 1000 });
+      return;
+    }
+    promptAction.showToast({ message: '开始朗读...', duration: 1000 });
+    SpeechService.speak(text).catch((_e: Error) => {
+      promptAction.showToast({ message: '朗读失败，需要真机或HMS Core', duration: 2000 });
+    });
+  }
+
   private saveNote(): void {
     const now = Date.now();
     const contentStr = this.editorController.toStyledString({ start: 0, end: -1 }).getString();
@@ -158,7 +270,7 @@ struct NoteEditorPage {
     if (this.isNewNote) {
       this.currentNoteId = `note_${now}`;
       const note = new NoteModel(this.currentNoteId,
-        this.noteTitle || '未命名笔记', contentStr, this.selectedCategoryId, []);
+        this.noteTitle || '未命名笔记', contentStr, this.selectedCategoryId, this.selectedTags);
       note.createTime = now; note.updateTime = now;
       note.summary = contentStr.length > 80 ? contentStr.substring(0, 80) + '...' : contentStr;
       note.wordCount = contentStr.length;
@@ -169,7 +281,7 @@ struct NoteEditorPage {
           console.info(`[NoteEditor] Save OK. Total: ${count}`);
         });
         promptAction.showToast({ message: '保存成功', duration: 2000 });
-        router.back();
+        NavigationService.back();
       }).catch((err: Error) => {
         console.error(`[NoteEditor] Save FAILED: ${err.message}`);
         promptAction.showToast({ message: '保存失败', duration: 2000 });
@@ -181,18 +293,38 @@ struct NoteEditorPage {
           existing.content = contentStr;
           existing.summary = contentStr.length > 80 ? contentStr.substring(0, 80) + '...' : contentStr;
           existing.categoryId = this.selectedCategoryId;
+          existing.tags = this.selectedTags;
           existing.updateTime = now;
           existing.wordCount = contentStr.length;
 
           this.noteStore.update(existing).then(() => {
             promptAction.showToast({ message: '保存成功', duration: 2000 });
-            router.back();
+            NavigationService.back();
           });
         }
       }).catch((err: Error) => {
         promptAction.showToast({ message: '保存失败', duration: 2000 });
       });
     }
+  }
+
+  private getTagsText(): string {
+    return this.selectedTags.length > 0 ? this.selectedTags.join(', ') : '选择标签（可选）';
+  }
+
+  private showTagPicker(): void {
+    this.tagDialogController = new CustomDialogController({
+      builder: TagPickerDialog({
+        tags: this.allTags,
+        selected: this.selectedTags,
+        onConfirm: (result: string[]) => {
+          this.selectedTags = result;
+        }
+      }),
+      autoCancel: true,
+      alignment: DialogAlignment.Bottom
+    });
+    this.tagDialogController.open();
   }
 
   private getCategoryName(): string {
@@ -202,27 +334,29 @@ struct NoteEditorPage {
   }
 
   private showCategoryPicker(): void {
-    const maxShow = Math.min(this.categories.length, 5);
-    const btnList: promptAction.Button[] = [];
-    for (let i = 0; i < maxShow; i++) {
-      const cat = this.categories[i];
-      btnList.push({
-        text: `${cat.icon} ${cat.name}${cat.id === this.selectedCategoryId ? ' ✓' : ''}`,
-        color: cat.id === this.selectedCategoryId ? Constants.COLOR_PRIMARY : Constants.COLOR_TEXT_PRIMARY
-      });
-    }
-    if (btnList.length === 0) { return; }
-    const b0 = btnList[0];
-    const b1 = btnList.length > 1 ? btnList[1] : undefined;
-    const b2 = btnList.length > 2 ? btnList[2] : undefined;
-    const b3 = btnList.length > 3 ? btnList[3] : undefined;
-    const b4 = btnList.length > 4 ? btnList[4] : undefined;
-    promptAction.showActionMenu({
-      title: '选择分类',
-      buttons: [b0, b1, b2, b3, b4]
-    }).then((data) => {
-      if (data.index < this.categories.length) { this.selectedCategoryId = this.categories[data.index].id; }
-    }).catch((_err: Error) => {});
+    this.catDialogController = new CustomDialogController({
+      builder: TagPickerDialog({
+        tags: this.categories,
+        selected: this.selectedCategoryId ? [this.getCategoryNameById(this.selectedCategoryId)] : [],
+        multiSelect: false,
+        onConfirm: (result: string[]) => {
+          if (result.length > 0) {
+            const cat = this.categories.find(c => c.name === result[0]);
+            if (cat) { this.selectedCategoryId = cat.id; }
+          } else {
+            this.selectedCategoryId = '';
+          }
+        }
+      }),
+      autoCancel: true,
+      alignment: DialogAlignment.Bottom
+    });
+    this.catDialogController.open();
+  }
+
+  private getCategoryNameById(id: string): string {
+    const cat = this.categories.find(c => c.id === id);
+    return cat ? cat.name : '';
   }
 
   private showMoreMenu(): void {
@@ -232,7 +366,7 @@ struct NoteEditorPage {
     promptAction.showActionMenu({ title: '更多操作', buttons: [btn] })
       .then((data) => {
         if (data.index === 0) {
-          if (this.isNewNote) { router.back(); } else { this.confirmDelete(); }
+          if (this.isNewNote) { NavigationService.back(); } else { this.confirmDelete(); }
         }
       }).catch((_err: Error) => {});
   }
@@ -245,7 +379,7 @@ struct NoteEditorPage {
       if (data.index === 1) {
         this.noteStore.delete(this.currentNoteId).then(() => {
           promptAction.showToast({ message: '已删除', duration: 2000 });
-          router.back();
+          NavigationService.back();
         });
       }
     }).catch((_err: Error) => {});

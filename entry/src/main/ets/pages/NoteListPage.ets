@@ -1,5 +1,6 @@
-import { router, promptAction } from '@kit.ArkUI';
+import { promptAction } from '@kit.ArkUI';
 import { Constants } from '../common/Constants';
+import { NavigationService } from '../common/NavigationService';
 import { NoteModel } from '../model/NoteModel';
 import { NoteCard } from '../components/NoteCard';
 import { SearchBar } from '../components/SearchBar';
@@ -40,7 +41,7 @@ export struct NoteListPage {
           showVoiceButton: false,
           showBackButton: false,
           onSubmit: (text: string) => {
-            router.pushUrl({ url: 'pages/SearchPage', params: { keyword: text } });
+            NavigationService.pushSearch(text);
           },
           onChange: (text: string) => {
             this.searchText = text;
@@ -70,10 +71,7 @@ export struct NoteListPage {
                 NoteCard({
                   note: note,
                   onCardClick: () => {
-                    router.pushUrl({
-                      url: 'pages/NoteEditorPage',
-                      params: { noteId: note.id }
-                    });
+                    NavigationService.pushEditor(note.id);
                   },
                   onDelete: () => {
                     this.deleteNote(note);
@@ -137,7 +135,7 @@ export struct NoteListPage {
       })
       .position({ x: '85%', y: '88%' })
       .onClick(() => {
-        router.pushUrl({ url: 'pages/NoteEditorPage' });
+        NavigationService.pushEditor();
       })
     }
     .width('100%')

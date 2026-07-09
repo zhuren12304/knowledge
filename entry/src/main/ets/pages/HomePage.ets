@@ -1,5 +1,5 @@
-import { router } from '@kit.ArkUI';
 import { Constants } from '../common/Constants';
+import { NavigationService } from '../common/NavigationService';
 import { SearchBar } from '../components/SearchBar';
 import { ServiceCard } from '../components/ServiceCard';
 import { NoteModel } from '../model/NoteModel';
@@ -12,9 +12,9 @@ import { NoteStore } from '../database/NoteStore';
 export struct HomePage {
   @Prop @Watch('onRefresh') refreshCounter: number = 0;
   @State totalNoteCount: number = 0;
-  @State dailyCount: number = 3;
-  @State streak: number = 7;
+  @State todayCount: number = 0;
   @State recentTitle: string = '';
+  @State recentNoteId: string = '';
   @State dateStr: string = '';
   private noteStore: NoteStore = new NoteStore();
 
@@ -39,14 +39,14 @@ export struct HomePage {
             showVoiceButton: true,
             showBackButton: false,
             onSubmit: (text: string) => {
-              router.pushUrl({ url: 'pages/SearchPage', params: { keyword: text } });
+              NavigationService.pushSearch(text);
             }
           })
         }
         .width('100%')
         .padding({ left: Constants.SPACE_LG, right: Constants.SPACE_LG })
         .onClick(() => {
-          router.pushUrl({ url: 'pages/SearchPage' });
+          NavigationService.pushSearch();
         })
 
         Blank(Constants.SPACE_XXL)
@@ -62,12 +62,14 @@ export struct HomePage {
         ServiceCard({
           title: '最近编辑',
           icon: '📌',
-          subtitle: this.recentTitle
-            ? `${this.recentTitle}`
-            : `共 ${this.totalNoteCount} 条笔记`,
-          detail: '查看全部',
+          subtitle: this.recentTitle || `共 ${this.totalNoteCount} 条笔记`,
+          detail: this.recentNoteId ? '继续编辑 →' : '',
           onCardClick: () => {
-            router.pushUrl({ url: 'pages/NoteListWrapperPage' });
+            if (this.recentNoteId) {
+              NavigationService.pushEditor(this.recentNoteId);
+            } else {
+              NavigationService.pushEditor();
+            }
           }
         })
 
@@ -76,11 +78,11 @@ export struct HomePage {
         ServiceCard({
           title: '每日学习回顾',
           icon: '🌟',
-          subtitle: `今日已记 ${this.dailyCount} 条，连续 ${this.streak} 天`,
+          subtitle: `今日已记 ${this.todayCount} 条`,
           detail: '查看回顾',
           cardColor: '#E3F2FD',
           onCardClick: () => {
-            router.pushUrl({ url: 'pages/NoteListWrapperPage' });
+            NavigationService.pushNoteList();
           }
         })
 
@@ -96,13 +98,13 @@ export struct HomePage {
 
         Row() {
           this.QuickActionButton('＋', '新建笔记', Constants.COLOR_PRIMARY, '#E3F2FD', () => {
-            router.pushUrl({ url: 'pages/NoteEditorPage' });
+            NavigationService.pushEditor();
           })
-          this.QuickActionButton('🎤', '语音录入', '#FF6F00', '#FFF3E0', () => {
-            router.pushUrl({ url: 'pages/NoteEditorPage', params: { useVoice: true } });
+          this.QuickActionButton('🔍', '搜索', '#FF6F00', '#FFF3E0', () => {
+            NavigationService.pushSearch();
           })
           this.QuickActionButton('📋', '全部笔记', '#43A047', '#E8F5E9', () => {
-            router.pushUrl({ url: 'pages/NoteListWrapperPage' });
+            NavigationService.pushNoteList();
           })
         }
         .width('100%')
@@ -171,9 +173,13 @@ export struct HomePage {
       this.totalNoteCount = count;
     });
 
+    this.noteStore.getTodayCount().then((count: number) => {
+      this.todayCount = count;
+    });
     this.noteStore.getRecent(1).then((notes: NoteModel[]) => {
       if (notes.length > 0) {
         this.recentTitle = notes[0].title;
+        this.recentNoteId = notes[0].id;
       }
     });
   }

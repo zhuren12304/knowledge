@@ -2,6 +2,7 @@ import { relationalStore } from '@kit.ArkData';
 import { DatabaseConstants } from './DatabaseConstants';
 import { DatabaseHelper } from './DatabaseHelper';
 import { TagModel } from '../model/CategoryModel';
+import { NoteModel } from '../model/NoteModel';
 
 /**
  * TagStore — CRUD operations for the tags table and note-tag relations.
@@ -38,7 +39,11 @@ export class TagStore {
   async delete(tagId: string): Promise<void> {
     const store = this.getStore();
 
-    // Delete tag
+    // Get the tag name before deleting
+    const tag = await this.getById(tagId);
+    const tagName = tag ? tag.name : '';
+
+    // Delete tag from catalog
     let tagPred = new relationalStore.RdbPredicates(DatabaseConstants.TABLE_TAGS);
     tagPred.equalTo(DatabaseConstants.COL_TAG_ID, tagId);
     await store.delete(tagPred);
@@ -47,6 +52,39 @@ export class TagStore {
     let relPred = new relationalStore.RdbPredicates(DatabaseConstants.TABLE_NOTE_TAG_REL);
     relPred.equalTo(DatabaseConstants.COL_REL_TAG_ID, tagId);
     await store.delete(relPred);
+
+    // Clean up tag name from all notes' tags column
+    if (tagName) {
+      const notes = await this.getAllNotesWithTag(tagName);
+      for (let i = 0; i < notes.length; i++) {
+        const note = notes[i];
+        const currentTags = note.tags.filter(t => t !== tagName);
+        const vb: relationalStore.ValuesBucket = {
+          'tags': currentTags.join(',')
+        };
+        let pred = new relationalStore.RdbPredicates(DatabaseConstants.TABLE_NOTES);
+        pred.equalTo(DatabaseConstants.COL_NOTE_ID, note.id);
+        await store.update(vb, pred);
+      }
+    }
+  }
+
+  private async getAllNotesWithTag(tagName: string): Promise<NoteModel[]> {
+    const store = this.getStore();
+    const likePattern = `%${tagName}%`;
+    const sql = `SELECT * FROM ${DatabaseConstants.TABLE_NOTES} WHERE ${DatabaseConstants.COL_NOTE_TAGS} LIKE ? ESCAPE '\\'`;
+    const resultSet = await store.querySql(sql, [likePattern]);
+    const notes: NoteModel[] = [];
+    while (resultSet.goToNextRow()) {
+      const note = new NoteModel('', '', '');
+      note.id = resultSet.getString(resultSet.getColumnIndex('id'));
+      note.title = resultSet.getString(resultSet.getColumnIndex('title'));
+      const tagsStr = resultSet.getString(resultSet.getColumnIndex('tags'));
+      note.tags = tagsStr ? tagsStr.split(',').filter(t => t.length > 0) : [];
+      notes.push(note);
+    }
+    resultSet.close();
+    return notes;
   }
 
   async getAll(): Promise<TagModel[]> {

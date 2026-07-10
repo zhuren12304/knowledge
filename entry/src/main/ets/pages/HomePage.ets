@@ -143,6 +143,9 @@ export struct HomePage {
         .backgroundColor(Color.White).borderRadius(14)
         .margin({ left: 16, right: 16 })
         .shadow({ radius: 4, color: '#0D000000', offsetY: 1 })
+        .onClick(() => {
+          if (this.recentNoteId) { NavigationService.pushEditor(this.recentNoteId); }
+        })
 
         // ── Section: 每日回顾 ──
         Row() {
@@ -166,7 +169,7 @@ export struct HomePage {
                 .fontColor(Constants.COLOR_TEXT_PRIMARY)
 
               Text(this.todayCount > 0
-                ? '继续保持，积少成多！'
+                ? '点击查看今日笔记 →'
                 : '写点什么开始积累知识吧')
                 .fontSize(12).fontColor(Constants.COLOR_TEXT_SECONDARY)
                 .margin({ top: 4 })
@@ -181,6 +184,9 @@ export struct HomePage {
         .backgroundColor('#E3F2FD').borderRadius(14)
         .margin({ left: 16, right: 16 })
         .shadow({ radius: 4, color: '#0D000000', offsetY: 1 })
+        .onClick(() => {
+          NavigationService.pushNoteList(true);
+        })
 
         Blank(24)
       }

@@ -15,6 +15,7 @@ import { CategoryStore } from '../database/CategoryStore';
 @Component
 export struct NoteListPage {
   @Prop @Watch('onRefresh') refreshCounter: number = 0;
+  @Prop todayOnly: boolean = false;
   @State searchText: string = '';
   @State selectedFilter: string = 'all';
   @State displayNotes: NoteModel[] = [];
@@ -24,6 +25,7 @@ export struct NoteListPage {
   private categoryStore: CategoryStore = new CategoryStore();
 
   onRefresh(): void {
+    this.loadChips();
     this.loadNotes();
   }
 
@@ -161,6 +163,16 @@ export struct NoteListPage {
   }
 
   private loadNotes(): void {
+    if (this.todayOnly) {
+      this.noteStore.getAll().then((notes: NoteModel[]) => {
+        const todayStart = new Date();
+        todayStart.setHours(0, 0, 0, 0);
+        const ts = todayStart.getTime();
+        this.allNotes = notes.filter(n => n.createTime >= ts || n.updateTime >= ts);
+        this.applyLocalFilter();
+      });
+      return;
+    }
     if (this.selectedFilter === 'all' || this.selectedFilter === 'time_desc' || this.selectedFilter === 'time_asc') {
       this.noteStore.getAll().then((notes: NoteModel[]) => {
         console.info(`[NoteList] loadNotes: ${notes.length} notes loaded from DB`);
@@ -201,7 +213,7 @@ export struct NoteListPage {
   private deleteNote(note: NoteModel): void {
     this.noteStore.delete(note.id).then(() => {
       promptAction.showToast({ message: '已删除', duration: 2000 });
-      this.loadNotes();
+this.loadNotes();
     }).catch((_err: Error) => {
       promptAction.showToast({ message: '删除失败', duration: 2000 });
     });

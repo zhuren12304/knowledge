@@ -21,9 +21,10 @@ export class NavigationService {
     NavigationService.navStack.pushPathByName('Search', params);
   }
 
-  static pushNoteList(): void {
-    const empty: Record<string, string> = {};
-    NavigationService.navStack.pushPathByName('NoteList', empty);
+  static pushNoteList(todayOnly?: boolean): void {
+    const params: Record<string, string> = {};
+    if (todayOnly) { params['todayOnly'] = '1'; }
+    NavigationService.navStack.pushPathByName('NoteList', params);
   }
 
   static back(): void {

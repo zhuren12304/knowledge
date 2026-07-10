@@ -163,6 +163,49 @@ export class NoteStore {
     return count;
   }
 
+  /**
+   * Synchronous count for FormAbility (must return immediately).
+   */
+  getTotalCountSync(): number {
+    const store = this.getStore();
+    const sql = `SELECT COUNT(*) AS cnt FROM ${DatabaseConstants.TABLE_NOTES}`;
+    const rs = store.querySqlSync(sql);
+    let count = 0;
+    if (rs.goToFirstRow()) { count = rs.getLong(0) as number; }
+    rs.close();
+    return count;
+  }
+
+  getTodayCountSync(): number {
+    const store = this.getStore();
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    const ts = todayStart.getTime();
+    const sql = `
+      SELECT COUNT(*) AS cnt FROM ${DatabaseConstants.TABLE_NOTES}
+      WHERE ${DatabaseConstants.COL_NOTE_CREATE_TIME} >= ?
+         OR ${DatabaseConstants.COL_NOTE_UPDATE_TIME} >= ?
+    `;
+    const rs = store.querySqlSync(sql, [ts, ts]);
+    let count = 0;
+    if (rs.goToFirstRow()) { count = rs.getLong(0) as number; }
+    rs.close();
+    return count;
+  }
+
+  getRecentSync(): string {
+    const store = this.getStore();
+    const sql = `
+      SELECT ${DatabaseConstants.COL_NOTE_TITLE} FROM ${DatabaseConstants.TABLE_NOTES}
+      ORDER BY ${DatabaseConstants.COL_NOTE_UPDATE_TIME} DESC LIMIT 1
+    `;
+    const rs = store.querySqlSync(sql);
+    let title = '';
+    if (rs.goToFirstRow()) { title = rs.getString(0); }
+    rs.close();
+    return title;
+  }
+
   async getTotalCount(): Promise<number> {
     const store = this.getStore();
     const sql = `SELECT COUNT(*) AS cnt FROM ${DatabaseConstants.TABLE_NOTES}`;

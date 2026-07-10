@@ -119,6 +119,30 @@
     {
       "name": "distributed_permission_reason",
       "value": "用于在不同设备间同步知识库数据"
+    },
+    {
+      "name": "EntryFormAbility_desc",
+      "value": "form_description"
+    },
+    {
+      "name": "EntryFormAbility_label",
+      "value": "form_label"
+    },
+    {
+      "name": "WidgetCard_desc",
+      "value": "显示笔记统计和最近编辑"
+    },
+    {
+      "name": "WidgetCard_display_name",
+      "value": "知识库"
+    },
+    {
+      "name": "title_immersive",
+      "value": "Today's delicious food"
+    },
+    {
+      "name": "detail_immersive",
+      "value": "A bowl of fragrant fried noodles, back to childhood memories"
     }
   ]
 }

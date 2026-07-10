@@ -55,7 +55,10 @@ struct MainPage {
       } else if (name === 'Search') {
         SearchPage({ initialKeyword: this.getParamStr(param, 'keyword') })
       } else if (name === 'NoteList') {
-        NoteListPage({ refreshCounter: 0 })
+        NoteListPage({
+          refreshCounter: 0,
+          todayOnly: this.getParamStr(param, 'todayOnly') === '1'
+        })
       }
     }
   }

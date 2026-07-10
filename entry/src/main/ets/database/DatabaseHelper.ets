@@ -40,6 +40,22 @@ export class DatabaseHelper {
   }
 
   /**
+   * Initialize the database synchronously (for FormAbility/Widget).
+   */
+  initSync(context: Context): void {
+    if (this.rdbStore !== null) { return; }
+    const storeConfig: relationalStore.StoreConfig = {
+      name: DatabaseConstants.DB_NAME,
+      securityLevel: relationalStore.SecurityLevel.S1
+    };
+    this.rdbStore = relationalStore.getRdbStoreSync(context, storeConfig);
+    this.rdbStore.executeSql(DatabaseConstants.CREATE_TABLE_NOTES);
+    this.rdbStore.executeSql(DatabaseConstants.CREATE_TABLE_CATEGORIES);
+    this.rdbStore.executeSql(DatabaseConstants.CREATE_TABLE_TAGS);
+    this.rdbStore.executeSql(DatabaseConstants.CREATE_TABLE_NOTE_TAG_REL);
+  }
+
+  /**
    * Get the raw RdbStore instance for queries.
    */
   getStore(): relationalStore.RdbStore {

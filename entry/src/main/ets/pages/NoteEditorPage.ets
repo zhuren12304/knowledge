@@ -309,7 +309,7 @@ export struct NoteEditorPage {
           console.info(`[NoteEditor] Save OK. Total: ${count}`);
         });
         promptAction.showToast({ message: '保存成功', duration: 2000 });
-        NavigationService.back();
+NavigationService.back();
       }).catch((err: Error) => {
         console.error(`[NoteEditor] Save FAILED: ${err.message}`);
         promptAction.showToast({ message: '保存失败', duration: 2000 });
@@ -328,7 +328,7 @@ export struct NoteEditorPage {
 
           this.noteStore.update(existing).then(() => {
             promptAction.showToast({ message: '保存成功', duration: 2000 });
-            NavigationService.back();
+        NavigationService.back();
           });
         }
       }).catch((err: Error) => {
